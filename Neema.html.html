@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نِعْمَة - منصة وطنية ذكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2C5F2D;
+            --secondary-green: #97BC62;
+            --accent-gold: #D4AF37;
+            --dark-bg: #1E2D1F;
+            --light-cream: #F5F5DC;
+            --white: #FFFFFF;
+            --text-dark: #2D3436;
+            --text-light: #636E72;
+            --border-light: #E8E8E8;
+            --success: #27AE60;
+            --warning: #F39C12;
+            --danger: #E74C3C;
+            --info: #3498DB;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #F5F5F5;
+            min-height: 100vh;
+        }
+
+        /* Header with Tabs */
+        .header-container {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-bg) 100%);
+            padding: 1.5rem 2rem 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: var(--white);
+        }
+
+        .logo-text {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            gap: 0;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+
+        .tab-button {
+            padding: 1rem 1.8rem;
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+        }
+
+        .tab-button.active {
+            background: var(--white);
+            color: var(--primary-green);
+            border-bottom-color: var(--accent-gold);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== الصفحة الرئيسية ==================== */
+        .home-content {
+            background: linear-gradient(135deg, #1E2D1F 0%, #2C5F2D 100%);
+            min-height: calc(100vh - 150px);
+            color: var(--white);
+        }
+
+        .hero {
+            padding: 5rem 3rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            color: var(--secondary-green);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-description {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .action-cards {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .action-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            width: 350px;
+            text-align: center;
+            color: var(--text-dark);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .action-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.25rem;
+            background: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-icon.gold {
+            background: var(--accent-gold);
+        }
+
+        .action-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--white);
+        }
+
+        .action-card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .action-card-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+
+        /* ==================== صفحة التسجيل/الدخول ==================== */
+        .form-container {
+            max-width: 650px;
+            margin: 3rem auto;
+            padding: 0 2rem 3rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.75rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .page-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .notice-box {
+            background: linear-gradient(135deg, rgba(44,95,45,0.05), rgba(151,188,98,0.05));
+            border-right: 4px solid var(--primary-green);
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .notice-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .notice-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .required {
+            color: var(--danger);
+            margin-left: 3px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            padding: 0.9rem 1rem;
+            border: 2px solid var(--border-light);
+            font-size: 15px;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 3rem;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 95, 45, 0.3);
+        }
+
+        .btn-gold {
+            background: var(--accent-gold);
+            color: var(--white);
+        }
+
+        .btn-gold:hover {
+            background: #B8860B;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--text-light);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-dark);
+        }
+
+        /* ==================== لوحات التحكم ==================== */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            background: var(--white);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-right: 5px solid var(--primary-green);
+        }
+
+        .dashboard-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-right: 4px solid var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-card.gold {
+            border-right-color: var(--accent-gold);
+        }
+
+        .stat-card.info {
+            border-right-color: var(--info);
+        }
+
+        .stat-card.warning {
+            border-right-color: var(--warning);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.gold {
+            background: var(--accent-gold);
+        }
+
+        .stat-icon.info {
+            background: var(--info);
+        }
+
+        .stat-icon.warning {
+            background: var(--warning);
+        }
+
+        .stat-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--white);
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .notification-item {
+            padding: 1rem;
+            border-right: 3px solid var(--primary-green);
+            background: rgba(44, 95, 45, 0.05);
+            margin-bottom: 1rem;
+        }
+
+        .notification-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .notification-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-text {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .notification-time {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .history-info p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .history-status {
+            padding: 0.4rem 1rem;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            font-size: 18px;
+            font-weight: 700;
+            background: var(--accent-gold);
+            color: var(--white);
+            margin: 1rem 0;
+        }
+
+        /* ==================== تسجيل المستفيد بالخطوات ==================== */
+        .registration-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .registration-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 10%;
+            left: 10%;
+            height: 2px;
+            background: var(--border-light);
+            z-index: 0;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--border-light);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: 700;
+            border: 3px solid var(--white);
+        }
+
+        .step.active .step-number {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .step.completed .step-number {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .step-label {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .step.active .step-label {
+            color: var(--primary-green);
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .otp-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            border: 2px solid var(--border-light);
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary-green);
+            outline: none;
+        }
+
+        .verification-result {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(39, 174, 96, 0.1);
+            border: 2px solid var(--success);
+            margin: 2rem 0;
+        }
+
+        .verification-result h3 {
+            font-size: 24px;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .verification-result p {
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ==================== Modal ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-icon svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--white);
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .modal-text {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .reference-box {
+            background: rgba(44, 95, 45, 0.05);
+            border: 2px solid var(--primary-green);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .reference-label {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .reference-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-green);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ==================== جدول البيانات ==================== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 1rem;
+            text-align: right;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 14px;
+        }
+
+        .data-table tr:hover {
+            background: rgba(44, 95, 45, 0.03);
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-badge.active {
+            background: rgba(39, 174, 96, 0.2);
+            color: var(--success);
+        }
+
+        .status-badge.pending {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .status-badge.expired {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--danger);
+        }
+
+        /* ==================== Upload Area ==================== */
+        .upload-area {
+            border: 2px dashed var(--border-light);
+            padding: 2rem;
+            text-align: center;
+            background: rgba(44, 95, 45, 0.02);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-green);
+            background: rgba(44, 95, 45, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 15px;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* ==================== Responsive ==================== */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .tabs-nav {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+
+            .registration-steps {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .registration-steps::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation Tabs -->
+    <div class="header-container">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                </svg>
+            </div>
+            <div class="logo-text">نِعْمَة</div>
+        </div>
+
+        <div class="tabs-nav">
+            <button class="tab-button active" onclick="switchTab('home')">الرئيسية</button>
+            <button class="tab-button" onclick="switchTab('beneficiary-register')">تسجيل مستفيد</button>
+            <button class="tab-button" onclick="switchTab('beneficiary-dashboard')">لوحة المستفيد</button>
+            <button class="tab-button" onclick="switchTab('supplier-register')">تسجيل مورد</button>
+            <button class="tab-button" onclick="switchTab('supplier-dashboard')">لوحة المورد</button>
+            <button class="tab-button" onclick="switchTab('warehouse-dashboard')">لوحة المستودع</button>
+            <button class="tab-button" onclick="switchTab('admin-dashboard')">لوحة الإدارة</button>
+        </div>
+    </div>
+
+    <!-- Tab 1: الصفحة الرئيسية -->
+    <div id="home-tab" class="tab-content active">
+        <div class="home-content">
+            <div class="hero">
+                <h1 class="hero-title">منصة نِعْمَة الوطنية</h1>
+                <p class="hero-subtitle">معاً نحو مجتمع بلا هدر غذائي</p>
+                <p class="hero-description">
+                    نربط الموردين الذين لديهم فائض غذائي صالح بالأسر المحتاجة عبر شبكة توزيع ذكية ومستدامة. 
+                    نسعى لتحقيق الأمن الغذائي وتقليل الهدر بأسلوب عصري يحفظ كرامة المستفيدين ويحفّز الموردين.
+                </p>
+
+                <div class="action-cards">
+                    <div class="action-card">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="action-card-title">للمستفيدين</h3>
+                        <p class="action-card-description">
+                            سجّل الآن واحصل على صندوق غذائي شهري يحتوي على منتجات طازجة وعالية الجودة مجاناً
+                        </p>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-icon gold">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+                            </svg>
+                        </div>
+                        <h3 class="action-card-title">للموردين</h3>
+                        <p class="action-card-description">
+                            انضم لشبكتنا واحصل على حوافز ضريبية وشهادات مسؤولية اجتماعية معتمدة
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 2: تسجيل المستفيد بالخطوات -->
+    <div id="beneficiary-register-tab" class="tab-content">
+        <div class="form-container" style="max-width: 800px;">
+            <div class="page-header">
+                <h2 class="page-title">تسجيل مستفيد جديد</h2>
+                <p class="page-subtitle">اتبع الخطوات البسيطة للتسجيل والتحقق من الاستحقاق</p>
+            </div>
+
+            <!-- مؤشر الخطوات -->
+            <div class="registration-steps">
+                <div class="step active" id="reg-step-1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">إدخال البيانات</div>
+                </div>
+                <div class="step" id="reg-step-2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">التحقق OTP</div>
+                </div>
+                <div class="step" id="reg-step-3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">بيانات الاستحقاق</div>
+                </div>
+                <div class="step" id="reg-step-4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">بيانات الأسرة</div>
+                </div>
+                <div class="step" id="reg-step-5">
+                    <div class="step-number">5</div>
+                    <div class="step-label">التأكيد</div>
+                </div>
+            </div>
+
+            <!-- الخطوة 1: إدخال رقم الهوية -->
+            <div class="step-content active" id="reg-content-1">
+                <div class="notice-box">
+                    <div class="notice-title">الخصوصية والأمان</div>
+                    <div class="notice-text">
+                        نستخدم رقمك المدني فقط للتحقق من هويتك. لا نحتفظ ببياناتك الشخصية الكاملة.
+                    </div>
+                </div>
+
+                <form id="step1Form">
+                    <div class="form-group full">
+                        <label class="form-label"><span class="required">*</span> الرقم المدني</label>
+                        <input type="text" class="form-input" id="civilId" placeholder="أدخل 8 أرقام" maxlength="8" pattern="[0-9]{8}" required>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label"><span class="required">*</span> رقم الهاتف</label>
+                        <input type="tel" class="form-input" id="phoneNumber" placeholder="9XXXXXXX" maxlength="8" pattern="[0-9]{8}" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">إرسال رمز التحقق</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- الخطوة 2: التحقق عبر OTP -->
+            <div class="step-content" id="reg-content-2">
+                <div class="notice-box">
+                    <div class="notice-title">رمز التحقق</div>
+                    <div class="notice-text">
+                        تم إرسال رمز مكون من 6 أرقام إلى رقم هاتفك المسجل
+                    </div>
+                </div>
+
+                <div class="otp-input-group">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)">السابق</button>
+                    <button type="button" class="btn btn-primary" onclick="verifyOTP()">تحقق</button>
+                </div>
+            </div>
+
+            <!-- الخطوة 3: ربط بيانات الاستحقاق -->
+            <div class="step-content" id="reg-content-3">
+                <div class="verification-result">
+                    <h3>✓ تم التحقق بنجاح</h3>
+                    <p>جاري الربط مع قاعدة بيانات الضمان الاجتماعي...</p>
+                </div>
+
+                <div class="notice-box" style="background: linear-gradient(135deg, rgba(52,152,219,0.05), rgba(41,128,185,0.05)); border-right-color: var(--info);">
+                    <div class="notice-title" style="color: var(--info);">نتيجة التحقق</div>
+                    <div class="notice-text">
+                        <strong>الحالة:</strong> مستفيد من الضمان الاجتماعي<br>
+                        <strong>مستوى الأولوية:</strong> عالي<br>
+                        <strong>رقم الملف:</strong> SS-2024-12345
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" onclick="nextStep(3)">التالي</button>
+                </div>
+            </div>
+
+            <!-- الخطوة 4: تحديد عدد أفراد الأسرة -->
+            <div class="step-content" id="reg-content-4">
+                <form id="step4Form">
+                    <div class="form-group full">
+                        <label class="form-label"><span class="required">*</span> عدد أفراد الأسرة</label>
+                        <input type="number" class="form-input" id="familyMembers" placeholder="أدخل العدد" min="1" max="20" required>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label"><span class="required">*</span> المحافظة</label>
+                        <select class="form-select" id="governorate" required>
+                            <option value="">اختر المحافظة</option>
+                            <option>مسقط</option>
+                            <option>ظفار</option>
+                            <option>مسندم</option>
+                            <option>البريمي</option>
+                            <option>الظاهرة</option>
+                            <option>الداخلية</option>
+                            <option>شمال الباطنة</option>
+                            <option>جنوب الباطنة</option>
+                            <option>شمال الشرقية</option>
+                            <option>جنوب الشرقية</option>
+                            <option>الوسطى</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label"><span class="required">*</span> العنوان التفصيلي</label>
+                        <input type="text" class="form-input" id="address" placeholder="الولاية، المنطقة، رقم المنزل" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(4)">السابق</button>
+                        <button type="submit" class="btn btn-primary">التالي</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- الخطوة 5: التأكيد -->
+            <div class="step-content" id="reg-content-5">
+                <div class="verification-result">
+                    <h3>✓ تم التسجيل بنجاح</h3>
+                    <p>تهانينا! تم تسجيلك بنجاح في منصة نعمة</p>
+                </div>
+
+                <div class="priority-badge">
+                    مستوى الأولوية: عالي
+                </div>
+
+                <div class="notice-box">
+                    <div class="notice-title">الخطوات التالية</div>
+                    <div class="notice-text">
+                        • سيتم التواصل معك خلال 48 ساعة لتحديد موعد استلام الصندوق الغذائي الأول<br>
+                        • يمكنك متابعة حالة طلبك من خلال لوحة المستفيد<br>
+                        • ستصلك إشعارات على رقم هاتفك عند توفر شحنات جديدة
+                    </div>
+                </div>
+
+                <div class="reference-box">
+                    <div class="reference-label">الرقم المرجعي</div>
+                    <div class="reference-value" id="finalRefNumber">NM-12345678</div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" onclick="switchTab('beneficiary-dashboard')">الذهاب إلى لوحة التحكم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3: لوحة المستفيد -->
+    <div id="beneficiary-dashboard-tab" class="tab-content">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">لوحة تحكم المستفيد</h2>
+                <p class="dashboard-subtitle">مرحباً بك، يمكنك متابعة حالة طلباتك وإشعاراتك من هنا</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">إجمالي الصناديق المستلمة</div>
+                    </div>
+                </div>
+
+                <div class="stat-card gold">
+                    <div class="stat-icon gold">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">عالي</div>
+                        <div class="stat-label">مستوى الأولوية</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-section">
+                    <h3 class="section-title">إشعارات التوزيع</h3>
+                    <div class="notification-item">
+                        <div class="notification-title">صندوق غذائي جديد متاح</div>
+                        <div class="notification-text">
+                            يتوفر صندوق غذائي يحتوي على: أرز، معكرونة، زيت، سكر، شاي، وخضروات طازجة
+                        </div>
+                        <div class="notification-time">منذ ساعتين</div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-title">موعد الاستلام القادم</div>
+                        <div class="notification-text">
+                            الأحد 18 فبراير 2026 - من الساعة 9:00 صباحاً حتى 5:00 مساءً
+                        </div>
+                        <div class="notification-time">منذ يوم</div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-title">تم تجهيز صندوقك</div>
+                        <div class="notification-text">
+                            صندوقك الشهري جاهز للاستلام من نقطة التوزيع في مسقط
+                        </div>
+                        <div class="notification-time">منذ 3 أيام</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">موعد الصندوق القادم</h3>
+                    <div style="text-align: center; padding: 2rem 0;">
+                        <div style="font-size: 48px; font-weight: 700; color: var(--primary-green); margin-bottom: 1rem;">4</div>
+                        <div style="font-size: 18px; color: var(--text-dark); margin-bottom: 0.5rem;">أيام متبقية</div>
+                        <div style="font-size: 14px; color: var(--text-light);">الأحد 18 فبراير 2026</div>
+                    </div>
+                    <div style="background: rgba(44,95,45,0.05); padding: 1rem; margin-top: 1rem;">
+                        <div style="font-size: 14px; color: var(--text-dark); margin-bottom: 0.5rem;"><strong>نقطة الاستلام:</strong></div>
+                        <div style="font-size: 13px; color: var(--text-light);">مركز التوزيع - مسقط<br>شارع السلطان قابوس، بالقرب من السوق المركزي</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">سجل الاستلام</h3>
+                <div class="history-item">
+                    <div class="history-info">
+                        <h4>صندوق يناير 2026</h4>
+                        <p>تم الاستلام في 15 يناير 2026</p>
+                    </div>
+                    <div class="history-status">مستلم</div>
+                </div>
+                <div class="history-item">
+                    <div class="history-info">
+                        <h4>صندوق ديسمبر 2025</h4>
+                        <p>تم الاستلام في 12 ديسمبر 2025</p>
+                    </div>
+                    <div class="history-status">مستلم</div>
+                </div>
+                <div class="history-item">
+                    <div class="history-info">
+                        <h4>صندوق نوفمبر 2025</h4>
+                        <p>تم الاستلام في 18 نوفمبر 2025</p>
+                    </div>
+                    <div class="history-status">مستلم</div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">تقييم الخدمة</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-light);">نسعد بمعرفة رأيك لتحسين خدماتنا</p>
+                <form id="feedbackForm">
+                    <div class="form-group full">
+                        <label class="form-label">التقييم العام</label>
+                        <select class="form-select">
+                            <option value="">اختر التقييم</option>
+                            <option>ممتاز ⭐⭐⭐⭐⭐</option>
+                            <option>جيد جداً ⭐⭐⭐⭐</option>
+                            <option>جيد ⭐⭐⭐</option>
+                            <option>مقبول ⭐⭐</option>
+                            <option>ضعيف ⭐</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label">ملاحظاتك وآرائك</label>
+                        <textarea class="form-textarea" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">إرسال التقييم</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 4: تسجيل المورد -->
+    <div id="supplier-register-tab" class="tab-content">
+        <div class="form-container">
+            <div class="page-header">
+                <h2 class="page-title">تسجيل مورّد جديد</h2>
+                <p class="page-subtitle">املأ البيانات التالية للانضمام إلى شبكة الموردين في منصة نعمة</p>
+            </div>
+
+            <div class="notice-box" style="background: linear-gradient(135deg, rgba(212,175,55,0.05), rgba(184,134,11,0.05)); border-right-color: var(--accent-gold);">
+                <div class="notice-title" style="color: var(--accent-gold);">إعفاء ضريبي يصل إلى 5%</div>
+                <div class="notice-text">
+                    سجّل الآن واحصل على شهادة "شريك الاستدامة" معتمدة من وزارة التجارة والصناعة وترويج الاستثمار
+                </div>
+            </div>
+
+            <form id="supplierRegisterForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span> اسم المنشأة</label>
+                        <input type="text" class="form-input" placeholder="مثال: سوبر ماركت العز" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span> نوع النشاط</label>
+                        <select class="form-select" required>
+                            <option value="">اختر نوع النشاط</option>
+                            <option>سوبر ماركت</option>
+                            <option>مطعم</option>
+                            <option>مخبز</option>
+                            <option>مقهى</option>
+                            <option>فندق</option>
+                            <option>تموين طعام</option>
+                            <option>بقالة</option>
+                            <option>أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span> السجل التجاري</label>
+                        <input type="text" class="form-input" placeholder="رقم السجل التجاري" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span> الرقم الضريبي</label>
+                        <input type="text" class="form-input" placeholder="الرقم الضريبي" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label"><span class="required">*</span> رفع السجل التجاري</label>
+                        <div class="upload-area" onclick="document.getElementById('crUpload').click()">
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">اضغط لتحميل السجل التجاري</div>
+                            <div class="upload-hint">PDF أو صورة (بحد أقصى 5 ميجابايت)</div>
+                        </div>
+                        <input type="file" id="crUpload" style="display: none;" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span> اسم المسؤول</label>
+                        <input type="text" class="form-input" placeholder="الاسم الكامل" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span> رقم الهاتف</label>
+                        <input type="tel" class="form-input" placeholder="9XXXXXXX" maxlength="8" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label"><span class="required">*</span> البريد الإلكتروني</label>
+                        <input type="email" class="form-input" placeholder="email@example.com" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label"><span class="required">*</span> تحديد الموقع</label>
+                        <input type="text" class="form-input" placeholder="المحافظة، الولاية، المنطقة التفصيلية" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label">ملاحظات إضافية</label>
+                        <textarea class="form-textarea" placeholder="أي معلومات إضافية..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-gold">إرسال طلب التفعيل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tab 5: لوحة المورد -->
+    <div id="supplier-dashboard-tab" class="tab-content">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">لوحة تحكم المورد</h2>
+                <p class="dashboard-subtitle">مرحباً بك في لوحة التحكم الخاصة بك</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card gold">
+                    <div class="stat-icon gold">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">2,450</div>
+                        <div class="stat-label">نقاط الحوافز</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">23</div>
+                        <div class="stat-label">إجمالي الشحنات</div>
+                    </div>
+                </div>
+
+                <div class="stat-card info">
+                    <div class="stat-icon info">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">450 كجم</div>
+                        <div class="stat-label">إجمالي الكمية المقدمة</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">إضافة فائض غذائي جديد</h3>
+                <form id="surplusForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> نوع الصنف</label>
+                            <select class="form-select" required>
+                                <option value="">اختر نوع الصنف</option>
+                                <option>خضروات طازجة</option>
+                                <option>فواكه</option>
+                                <option>منتجات ألبان</option>
+                                <option>خبز ومعجنات</option>
+                                <option>لحوم</option>
+                                <option>أرز ومعكرونة</option>
+                                <option>معلبات</option>
+                                <option>أخرى</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> الكمية (كجم)</label>
+                            <input type="number" class="form-input" placeholder="مثال: 50" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> تاريخ الانتهاء</label>
+                            <input type="date" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> موعد الاستلام المفضل</label>
+                            <select class="form-select" required>
+                                <option value="">اختر الموعد</option>
+                                <option>اليوم</option>
+                                <option>غداً</option>
+                                <option>بعد يومين</option>
+                                <option>نهاية الأسبوع</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label class="form-label">ملاحظات إضافية</label>
+                            <textarea class="form-textarea" placeholder="أي تفاصيل إضافية عن المنتج..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">إضافة الفائض</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">الشحنات الأخيرة</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>النوع</th>
+                            <th>الكمية</th>
+                            <th>النقاط</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10 فبراير 2026</td>
+                            <td>خضروات طازجة</td>
+                            <td>35 كجم</td>
+                            <td>+175</td>
+                            <td><span class="status-badge active">مكتملة</span></td>
+                        </tr>
+                        <tr>
+                            <td>5 فبراير 2026</td>
+                            <td>خبز ومعجنات</td>
+                            <td>20 كجم</td>
+                            <td>+100</td>
+                            <td><span class="status-badge active">مكتملة</span></td>
+                        </tr>
+                        <tr>
+                            <td>1 فبراير 2026</td>
+                            <td>منتجات ألبان</td>
+                            <td>15 كجم</td>
+                            <td>+90</td>
+                            <td><span class="status-badge active">مكتملة</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">شهادة المسؤولية المجتمعية</h3>
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 64px; margin-bottom: 1rem;">🏆</div>
+                    <h3 style="color: var(--accent-gold); margin-bottom: 1rem;">شهادة شريك الاستدامة</h3>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">
+                        معتمدة من وزارة التجارة والصناعة وترويج الاستثمار
+                    </p>
+                    <button type="button" class="btn btn-gold">تحميل الشهادة PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 6: لوحة المستودع -->
+    <div id="warehouse-dashboard-tab" class="tab-content">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">لوحة تحكم المستودع</h2>
+                <p class="dashboard-subtitle">إدارة المخزون والشحنات الواردة</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">شحنات قيد الاستقبال</div>
+                    </div>
+                </div>
+
+                <div class="stat-card info">
+                    <div class="stat-icon info">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">850 كجم</div>
+                        <div class="stat-label">المخزون الحالي</div>
+                    </div>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-icon warning">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">تنبيهات انتهاء الصلاحية</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">استقبال شحنة جديدة</h3>
+                <form id="receiveShipmentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> رقم الشحنة</label>
+                            <input type="text" class="form-input" placeholder="SH-XXXX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> اسم المورد</label>
+                            <input type="text" class="form-input" placeholder="اسم المورد" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> نوع المنتج</label>
+                            <select class="form-select" required>
+                                <option value="">اختر النوع</option>
+                                <option>خضروات طازجة</option>
+                                <option>فواكه</option>
+                                <option>منتجات ألبان</option>
+                                <option>خبز ومعجنات</option>
+                                <option>لحوم</option>
+                                <option>أرز ومعكرونة</option>
+                                <option>معلبات</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> الكمية (كجم)</label>
+                            <input type="number" class="form-input" placeholder="الكمية" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> تاريخ الإنتاج</label>
+                            <input type="date" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span class="required">*</span> تاريخ الانتهاء</label>
+                            <input type="date" class="form-input" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label class="form-label"><span class="required">*</span> فحص الجودة</label>
+                            <select class="form-select" required>
+                                <option value="">اختر النتيجة</option>
+                                <option>ممتاز - يمكن التوزيع فوراً</option>
+                                <option>جيد - يمكن التوزيع</option>
+                                <option>مقبول - يحتاج فرز</option>
+                                <option>مرفوض - لا يصلح للتوزيع</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label class="form-label">ملاحظات الفحص</label>
+                            <textarea class="form-textarea" placeholder="أي ملاحظات على الشحنة..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">تسجيل دخول المخزون</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">تنبيهات انتهاء الصلاحية</h3>
+                <div class="notification-item" style="border-right-color: var(--danger); background: rgba(231, 76, 60, 0.05);">
+                    <div class="notification-title">⚠️ صلاحية منتج ستنتهي اليوم</div>
+                    <div class="notification-text">
+                        <strong>خضروات طازجة</strong> - 15 كجم - تنتهي الصلاحية: 14 فبراير 2026
+                    </div>
+                    <div class="notification-time">يجب التوزيع فوراً</div>
+                </div>
+                <div class="notification-item" style="border-right-color: var(--warning); background: rgba(243, 156, 18, 0.05);">
+                    <div class="notification-title">⚠️ تنتهي الصلاحية خلال 3 أيام</div>
+                    <div class="notification-text">
+                        <strong>خبز ومعجنات</strong> - 8 كجم - تنتهي الصلاحية: 17 فبراير 2026
+                    </div>
+                    <div class="notification-time">يفضل التوزيع قريباً</div>
+                </div>
+                <div class="notification-item" style="border-right-color: var(--warning); background: rgba(243, 156, 18, 0.05);">
+                    <div class="notification-title">⚠️ تنتهي الصلاحية خلال 5 أيام</div>
+                    <div class="notification-text">
+                        <strong>منتجات ألبان</strong> - 12 كجم - تنتهي الصلاحية: 19 فبراير 2026
+                    </div>
+                    <div class="notification-time">مراقبة مستمرة</div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">المخزون الحالي</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>النوع</th>
+                            <th>الكمية</th>
+                            <th>تاريخ الاستلام</th>
+                            <th>تاريخ الانتهاء</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>خضروات طازجة</td>
+                            <td>15 كجم</td>
+                            <td>10 فبراير 2026</td>
+                            <td>14 فبراير 2026</td>
+                            <td><span class="status-badge expired">تنتهي اليوم</span></td>
+                        </tr>
+                        <tr>
+                            <td>أرز</td>
+                            <td>200 كجم</td>
+                            <td>1 يناير 2026</td>
+                            <td>1 يناير 2027</td>
+                            <td><span class="status-badge active">جيدة</span></td>
+                        </tr>
+                        <tr>
+                            <td>معلبات</td>
+                            <td>150 كجم</td>
+                            <td>15 يناير 2026</td>
+                            <td>15 يناير 2027</td>
+                            <td><span class="status-badge active">جيدة</span></td>
+                        </tr>
+                        <tr>
+                            <td>خبز ومعجنات</td>
+                            <td>8 كجم</td>
+                            <td>11 فبراير 2026</td>
+                            <td>17 فبراير 2026</td>
+                            <td><span class="status-badge pending">3 أيام</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 7: لوحة الإدارة -->
+    <div id="admin-dashboard-tab" class="tab-content">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">لوحة تحكم الإدارة</h2>
+                <p class="dashboard-subtitle">نظرة شاملة على المنصة والعمليات</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card gold">
+                    <div class="stat-icon gold">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">145</div>
+                        <div class="stat-label">عدد الموردين</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">3,245</div>
+                        <div class="stat-label">عدد المستفيدين</div>
+                    </div>
+                </div>
+
+                <div class="stat-card info">
+                    <div class="stat-icon info">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">850 كجم</div>
+                        <div class="stat-label">الكميات المتاحة</div>
+                    </div>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-icon warning">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">تنبيهات ذكية</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-section">
+                    <h3 class="section-title">التنبيهات الذكية</h3>
+                    <div class="notification-item" style="border-right-color: var(--danger); background: rgba(231, 76, 60, 0.05);">
+                        <div class="notification-title">🚨 نقص في المخزون</div>
+                        <div class="notification-text">
+                            المخزون الحالي أقل من المعدل الطبيعي بنسبة 40%. يجب التواصل مع الموردين
+                        </div>
+                        <div class="notification-time">منذ ساعة</div>
+                    </div>
+                    <div class="notification-item" style="border-right-color: var(--warning);">
+                        <div class="notification-title">⚠️ زيادة في الطلب</div>
+                        <div class="notification-text">
+                            عدد المستفيدين الجدد زاد بنسبة 15% هذا الأسبوع
+                        </div>
+                        <div class="notification-time">منذ 3 ساعات</div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-title">✓ مورد جديد تم تفعيله</div>
+                        <div class="notification-text">
+                            تم تفعيل "سوبر ماركت العز" كمورد جديد في المنصة
+                        </div>
+                        <div class="notification-time">منذ 5 ساعات</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">إحصائيات سريعة</h3>
+                    <div style="padding: 1rem 0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+                            <span style="color: var(--text-light);">طلبات التسجيل المعلقة</span>
+                            <strong style="color: var(--warning);">12</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+                            <span style="color: var(--text-light);">شحنات قيد التوزيع</span>
+                            <strong style="color: var(--info);">28</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+                            <span style="color: var(--text-light);">مستفيدين نشطين</span>
+                            <strong style="color: var(--success);">3,120</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-light);">موردين نشطين</span>
+                            <strong style="color: var(--success);">142</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">تصنيف الموردين</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>اسم المورد</th>
+                            <th>عدد الشحنات</th>
+                            <th>إجمالي الكمية</th>
+                            <th>النقاط</th>
+                            <th>التصنيف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>سوبر ماركت النخيل</td>
+                            <td>45</td>
+                            <td>890 كجم</td>
+                            <td>4,450</td>
+                            <td><span class="status-badge active">⭐⭐⭐⭐⭐</span></td>
+                        </tr>
+                        <tr>
+                            <td>مطعم السلطان</td>
+                            <td>32</td>
+                            <td>650 كجم</td>
+                            <td>3,250</td>
+                            <td><span class="status-badge active">⭐⭐⭐⭐⭐</span></td>
+                        </tr>
+                        <tr>
+                            <td>مخبز الشروق</td>
+                            <td>28</td>
+                            <td>420 كجم</td>
+                            <td>2,100</td>
+                            <td><span class="status-badge active">⭐⭐⭐⭐</span></td>
+                        </tr>
+                        <tr>
+                            <td>بقالة الوفاء</td>
+                            <td>18</td>
+                            <td>285 كجم</td>
+                            <td>1,425</td>
+                            <td><span class="status-badge active">⭐⭐⭐⭐</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title">تقارير شهرية</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div style="text-align: center; padding: 1.5rem; background: rgba(44,95,45,0.05); border-right: 3px solid var(--primary-green);">
+                        <div style="font-size: 36px; font-weight: 700; color: var(--primary-green); margin-bottom: 0.5rem;">3,245</div>
+                        <div style="font-size: 14px; color: var(--text-light);">إجمالي المستفيدين</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: rgba(212,175,55,0.05); border-right: 3px solid var(--accent-gold);">
+                        <div style="font-size: 36px; font-weight: 700; color: var(--accent-gold); margin-bottom: 0.5rem;">12.5 طن</div>
+                        <div style="font-size: 14px; color: var(--text-light);">إجمالي الكميات الموزعة</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: rgba(52,152,219,0.05); border-right: 3px solid var(--info);">
+                        <div style="font-size: 36px; font-weight: 700; color: var(--info); margin-bottom: 0.5rem;">145</div>
+                        <div style="font-size: 14px; color: var(--text-light);">عدد الموردين النشطين</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="button" class="btn btn-primary">تحميل التقرير الشهري PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+                </svg>
+            </div>
+            <h3 class="modal-title">تم بنجاح</h3>
+            <p class="modal-text" id="modalText"></p>
+            <div id="referenceBox" class="reference-box" style="display: none;">
+                <div class="reference-label">الرقم المرجعي</div>
+                <div class="reference-value" id="refNumber">-</div>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal()">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Registration Steps
+        let currentStep = 1;
+
+        function nextStep(step) {
+            document.getElementById('reg-step-' + step).classList.remove('active');
+            document.getElementById('reg-step-' + step).classList.add('completed');
+            document.getElementById('reg-content-' + step).classList.remove('active');
+            
+            currentStep = step + 1;
+            document.getElementById('reg-step-' + currentStep).classList.add('active');
+            document.getElementById('reg-content-' + currentStep).classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function prevStep(step) {
+            document.getElementById('reg-step-' + step).classList.remove('active');
+            document.getElementById('reg-content-' + step).classList.remove('active');
+            
+            currentStep = step - 1;
+            document.getElementById('reg-step-' + currentStep).classList.remove('completed');
+            document.getElementById('reg-step-' + currentStep).classList.add('active');
+            document.getElementById('reg-content-' + currentStep).classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Step 1 Form
+        document.getElementById('step1Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            nextStep(1);
+        });
+
+        // OTP Verification
+        function verifyOTP() {
+            nextStep(2);
+            setTimeout(() => {
+                nextStep(3);
+            }, 2000);
+        }
+
+        // OTP Input Auto-focus
+        document.querySelectorAll('.otp-input').forEach((input, index, inputs) => {
+            input.addEventListener('input', function() {
+                if (this.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Step 4 Form
+        document.getElementById('step4Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const refNum = 'NM-' + Date.now().toString().slice(-8);
+            document.getElementById('finalRefNumber').textContent = refNum;
+            nextStep(4);
+        });
+
+        // Supplier Registration Form
+        document.getElementById('supplierRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            document.getElementById('referenceBox').style.display = 'none';
+            document.getElementById('modalText').textContent = 'شكراً لانضمامك إلى شبكة موردي نعمة. تم استلام طلبك وجاري مراجعته من قبل فريق المنصة. سنتواصل معك خلال 48 ساعة عمل.';
+            
+            document.getElementById('successModal').classList.add('show');
+        });
+
+        // Surplus Form
+        document.getElementById('surplusForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            document.getElementById('referenceBox').style.display = 'none';
+            document.getElementById('modalText').textContent = 'تم إضافة الفائض الغذائي بنجاح. سيتم التواصل معك لتحديد موعد الاستلام.';
+            
+            document.getElementById('successModal').classList.add('show');
+        });
+
+        // Feedback Form
+        document.getElementById('feedbackForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            document.getElementById('referenceBox').style.display = 'none';
+            document.getElementById('modalText').textContent = 'شكراً لك! تم استلام تقييمك وسنعمل على تحسين خدماتنا بناءً على ملاحظاتك.';
+            
+            document.getElementById('successModal').classList.add('show');
+        });
+
+        // Receive Shipment Form
+        document.getElementById('receiveShipmentForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            document.getElementById('referenceBox').style.display = 'none';
+            document.getElementById('modalText').textContent = 'تم تسجيل دخول الشحنة إلى المخزون بنجاح.';
+            
+            document.getElementById('successModal').classList.add('show');
+        });
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('show');
+            
+            // Reset forms
+            document.querySelectorAll('form').forEach(form => form.reset());
+        }
+    </script>
+</body>
+</html>
